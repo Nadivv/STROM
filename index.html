@@ -3,7 +3,40 @@
 <head>
   <title>Sinus LED 3D FINAL TINGGI</title>
   <style>
-    body { margin: 0; overflow: hidden; background: black; }
+    body { margin: 0; background: rgb(15, 15, 15); }
+    .box {
+      background: linear-gradient(to bottom, brown, brown);
+      color: rgb(244, 241, 244);
+      padding: 15px;
+      font-weight: bold;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+      font-size: 9px;
+      border-radius: 20px;
+
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      z-index: 10;
+    }
+    .box2 {
+      background: linear-gradient(to bottom, brown, brown);
+      color: rgb(244, 241, 244);
+      padding: 15px;
+      font-weight: bold;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+      font-size: 9px;
+      border-radius: 20px;
+
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 10;
+    }
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
   </style>
 </head>
 <body>
@@ -15,7 +48,6 @@
 
 // ================= GLOBAL =================
 const offsetX = 0;
-
 // ================= SCENE =================
 const scene = new THREE.Scene();
 
@@ -27,6 +59,7 @@ camera.position.set(15,10,25);
 const renderer = new THREE.WebGLRenderer({ antialias:true });
 renderer.setSize(innerWidth, innerHeight);
 document.body.appendChild(renderer.domElement);
+scene.background = new THREE.Color(0xF5DEB3);
 
 // ================= CONTROL =================
 const controls = new THREE.OrbitControls(camera, renderer.domElement);
@@ -70,7 +103,7 @@ supportRight.rotation.z = -Math.PI/10;
 scene.add(supportRight);
 
 // ================= GRID (LEBIH TINGGI) =================
-for(let x=-8; x<=10; x+=0.5){
+for(let x=-4; x<=4; x+=0.5){
   for(let y=-8; y<=8; y+=0.5){ // Y DIPANJANGKAN
     const dot = new THREE.Mesh(
       new THREE.SphereGeometry(0.05),
@@ -83,7 +116,7 @@ for(let x=-8; x<=10; x+=0.5){
 
 // ================= AXIS =================
 const axisX = new THREE.Mesh(
-  new THREE.BoxGeometry(18,0.05,0.05),
+  new THREE.BoxGeometry(8,0.05,0.05),
   new THREE.MeshBasicMaterial({ color:0xffffff })
 );
 axisX.position.set(offsetX,0,0.4);
@@ -91,7 +124,7 @@ scene.add(axisX);
 
 const axisY = new THREE.Mesh(
   new THREE.BoxGeometry(0.05,16,0.05), // LEBIH PANJANG
-  new THREE.MeshBasicMaterial({ color:0xffffff })
+  new THREE.MeshBasicMaterial({ color:0xFFC0CB })
 );
 axisY.position.set(offsetX,0,0.4);
 scene.add(axisY);
@@ -144,7 +177,7 @@ function updateSinus(){
   sinusGroup.clear();
 
   for(let x=0; x<=Math.PI; x+=0.2){
-    let px = x*3 - 5 + offsetX;
+    let px = x*2 - 3 + offsetX;
     let py = A*Math.sin(B*x + t);
     sinusGroup.add(createLED(px,py,0xffffff));
   }
@@ -243,6 +276,61 @@ function animate(){
 }
 animate();
 
+</script>
+<div class="box">
+  <p>KETERANGAN</p>
+  <p></p>
+  <p>1. putih = grafik sinus</p>
+  <p>2. merah = perubahan amplitudo</p>
+  <p>3. kuning = perubahan periode</p>
+  <p>4. hijau = perubahan pergeseran vertikal</p>
+  <p>5. biru = perubahan pergeseran horizontal</p>
+</div>
+<div class="box2">
+  <p>panduan penggunaan </p>
+  <p></p>
+  <p>1. silahkan pencet kotak soal yang sudah tersedia.</p>
+  <p>2. ikuti langkah-langkah transformasi fungsj sinus yang diberikan <br>  lalu sesuaikam dengan lampu yang ada</p>
+  <p>3. setiap lampu menandakan setiap perubahan pada grafik</p>
+  <p>4. dapat diamati perubahan pada grafik fungsi sinus yang diberikan</p>
+</div>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
 </script>
 </body>
 </html>
